@@ -16,9 +16,12 @@ FROM eclipse-temurin:21-jre
 WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
+
 # Crear la carpeta física para los certificados
 RUN mkdir -p /app/certs
-# Copiar el certificado desde el JAR (o desde tu código fuente) a la carpeta física
+
+# Copiar el certificado
 COPY src/main/resources/prod-ca-2021.crt /app/certs/prod-ca-2021.crt
 
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# EL CAMBIO ESTÁ AQUÍ:
+ENTRYPOINT ["java", "-Djdk.tls.client.protocols=TLSv1.3", "-jar", "app.jar"]
