@@ -52,7 +52,6 @@
 		<dependency>
     <groupId>org.postgresql</groupId>
     <artifactId>postgresql</artifactId>
-    <version>42.7.14</version>
 </dependency>
 
 		<!-- Migraciones versionadas (src/main/resources/db/migration). En una BD que ya

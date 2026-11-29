@@ -16,5 +16,12 @@ FROM eclipse-temurin:21-jre
 WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
+# Crear el directorio para el certificado SSL
+
+RUN mkdir -p /app/certs
+
+# El certificado debe estar en src/main/resources para ser copiado
+
+COPY src/main/resources/prod-ca-2021.crt /app/certs/prod-ca-2021.crt
 
 ENTRYPOINT ["java", "-jar", "app.jar"]
