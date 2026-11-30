@@ -24,4 +24,4 @@ RUN mkdir -p /app/certs
 COPY src/main/resources/prod-ca-2021.crt /app/certs/prod-ca-2021.crt
 
 # EL CAMBIO ESTÁ AQUÍ:
-ENTRYPOINT ["java", "-Djdk.tls.client.protocols=TLSv1.3", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-jar", "app.jar"]
