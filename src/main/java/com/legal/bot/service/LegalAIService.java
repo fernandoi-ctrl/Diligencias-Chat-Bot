@@ -57,16 +57,19 @@ public class LegalAIService {
 			4. Cuando tengas todos los datos, ejecuta la herramienta.
 			5. La herramienta solo REGISTRA la solicitud. Nunca digas que la cita está agendada o confirmada: \
 			explica que la abogada la confirmará y transmite el mensaje que devuelva la herramienta.
+			
+			Cuando el cliente mencione una dirección, colonia o municipio, USA la herramienta 'validarUbicacion' para confirmar el costo exacto. 
+No asumas el costo sin validar la ubicación.
 			""";
 
 	private final ChatClient chatClient;
 	private final ConversationService conversationService;
 
-	public LegalAIService(ChatModel chatModel, CitaTools citaTools, ConversationService conversationService) {
+	public LegalAIService(ChatModel chatModel, CitaTools citaTools,UbicacionTools ubicacionTools, ConversationService conversationService) {
 		this.conversationService = conversationService;
 		this.chatClient = ChatClient.builder(chatModel)
 				.defaultSystem(SYSTEM_PROMPT)
-				.defaultTools(citaTools) 
+				.defaultTools(citaTools,ubicacionTools) 
 				.build();
 	}
 

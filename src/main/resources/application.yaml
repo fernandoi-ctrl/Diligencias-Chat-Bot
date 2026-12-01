@@ -1,6 +1,9 @@
 server:
   port: ${PORT:8080}
 
+google:
+  maps:
+    api-key: ${GOOGLE_MAPS_API_KEY}
 spring:
    sql:
      init:
@@ -30,7 +33,7 @@ spring:
         options:
           model: openai/gpt-oss-120b # <-- CAMBIA ESTO (o usa llama-3.3-70b-versatile si está disponible)
           temperature: 0.3
-          max-tokens: 500
+#          max-tokens: 500
 
 whatsapp:
   access-token: ${WHATSAPP_ACCESS_TOKEN}
